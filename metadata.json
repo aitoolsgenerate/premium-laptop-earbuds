@@ -1,0 +1,6 @@
+{
+  "name": "Waseem Electronics",
+  "description": "Waseem Electronics — Official storefront for Wireless Earbuds and Certified HP, Dell & Lenovo Laptops across Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
