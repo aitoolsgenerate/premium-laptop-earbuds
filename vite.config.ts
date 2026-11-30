@@ -3,7 +3,8 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/premium-laptop-earbuds/', // })
+  base: '/premium-laptop-earbuds/',
+})
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
