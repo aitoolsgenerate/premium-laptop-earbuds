@@ -1,14 +1,12 @@
-import React, { useState } from 'react';
-import { ArrowRight, Headphones, Laptop } from 'lucide-react';
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { ProductImage } from './ProductImage';
 
 interface HeroProps {
   onSelectCollection: (category: 'earbuds' | 'laptops') => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onSelectCollection }) => {
-  const [heroEarbudError, setHeroEarbudError] = useState(false);
-  const [heroLaptopError, setHeroLaptopError] = useState(false);
-
   const scrollToCatalog = (category: 'earbuds' | 'laptops') => {
     onSelectCollection(category);
     const el = document.getElementById('catalog');
@@ -90,38 +88,28 @@ export const Hero: React.FC<HeroProps> = ({ onSelectCollection }) => {
                 </span>
               </div>
               <div className="px-4 py-3 flex items-center justify-center min-h-[190px] sm:min-h-[220px]">
-                {!heroEarbudError ? (
-                  <img
-                    src="/products/hero-earbuds.png"
-                    alt="Waseem Electronics Wireless Earbuds Collection"
-                    referrerPolicy="no-referrer"
-                    onError={() => setHeroEarbudError(true)}
-                    className="w-full max-h-[210px] object-contain rounded-lg"
-                  />
-                ) : (
-                  <div className="flex flex-col items-center justify-center py-8 text-slate-400">
-                    <Headphones className="w-10 h-10 mb-2" />
-                    <span className="text-sm font-medium text-slate-600">
-                      Wireless Earbuds Lineup
-                    </span>
-                  </div>
-                )}
+                <ProductImage
+                  src={`${import.meta.env.BASE_URL}products/hero-earbuds.png`}
+                  alt="Waseem Electronics Wireless Earbuds Collection"
+                  category="earbuds"
+                  brand="Ronin"
+                  loading="eager"
+                  className="w-full max-h-[210px] object-contain rounded-lg"
+                />
               </div>
             </div>
 
             <div className="sm:col-span-7 bg-white border border-slate-200 rounded-xl p-4 flex items-center gap-4">
               <div className="w-28 h-20 shrink-0 bg-white flex items-center justify-center">
-                {!heroLaptopError ? (
-                  <img
-                    src="/products/hero-laptop.png"
-                    alt="HP, Dell and Lenovo Business Laptops"
-                    referrerPolicy="no-referrer"
-                    onError={() => setHeroLaptopError(true)}
-                    className="w-full h-full object-contain"
-                  />
-                ) : (
-                  <Laptop className="w-8 h-8 text-slate-400" />
-                )}
+                <ProductImage
+                  src={`${import.meta.env.BASE_URL}products/hero-laptop.png`}
+                  alt="HP, Dell and Lenovo Business Laptops"
+                  category="laptops"
+                  brand="Dell"
+                  loading="eager"
+                  compact
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div className="min-w-0">
                 <p className="text-xs uppercase tracking-wider text-slate-500">

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Check, Minus, Plus, ShieldCheck, Truck, X } from 'lucide-react';
 import { Product } from '../types';
 import { formatPKR } from '../data/products';
+import { ProductImage } from './ProductImage';
 
 interface ProductModalProps {
   product: Product | null;
@@ -72,10 +73,12 @@ export const ProductModal: React.FC<ProductModalProps> = ({
         <div className="p-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           {/* Left Gallery */}
           <div className="md:col-span-5 bg-white border border-slate-200 rounded-xl p-6 flex items-center justify-center min-h-[240px]">
-            <img
+            <ProductImage
               src={product.image}
               alt={product.name}
-              referrerPolicy="no-referrer"
+              category={product.category}
+              brand={product.brand}
+              loading="eager"
               className="max-h-56 w-auto object-contain"
             />
           </div>

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { CartItem, OrderRecord } from '../types';
 import { formatPKR } from '../data/products';
+import { ProductImage } from './ProductImage';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -246,10 +247,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   className="flex gap-4 pb-4 border-b border-slate-100"
                 >
                   <div className="w-20 h-20 bg-white border border-slate-200 rounded-lg p-2 flex items-center justify-center shrink-0">
-                    <img
+                    <ProductImage
                       src={item.product.image}
                       alt={item.product.name}
-                      referrerPolicy="no-referrer"
+                      category={item.product.category}
+                      brand={item.product.brand}
+                      compact
                       className="max-h-full max-w-full object-contain"
                     />
                   </div>
